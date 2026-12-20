@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_h3_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace geo_h3;
 
 import std;
-import .internal.core;
+import .internal.geo_h3_core;
 
 struct H3Cell {
     ok:    bool = false,
@@ -27,8 +27,8 @@ fn hex_index(lat_e4: i64, lon_e4: i64, res: i64) -> H3Cell {
     if res < 0 || res > 15 {
         return H3Cell { ok: false, rc: 2, .. };
     }
-    let face = core::base_face(lat_e4, lon_e4);
-    let q, r, s = core::axial_cell(lat_e4, lon_e4, res);
+    let face = geo_h3_core::base_face(lat_e4, lon_e4);
+    let q, r, s = geo_h3_core::axial_cell(lat_e4, lon_e4, res);
     // Pack mode=1, res, face, and truncated axial hash into positive 63-bit cell id
     let packed = (1 * 1099511627776) + (res * 68719476736) + (face * 1073741824) + ((q % 32768) * 32768) + (r % 32768);
     return H3Cell { ok: true, rc: 0, index: packed, face: face, res: res, q: q, r: r, s: s };
