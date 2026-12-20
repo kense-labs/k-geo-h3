@@ -11,5 +11,10 @@ fn main() {
 
     let h2 = geo_h3::hex_index(-890000, 1790000, 0);
     assert(h2.ok && h2.q + h2.r + h2.s == 0 && h2.index != h.index);
+
+    let b1 = geo_h3::hex_index(950000, 0, 5);
+    assert(!b1.ok && b1.rc == 1);
+    assert(geo_h3::h3_diagnostic(0) == "ok");
+    assert(geo_h3::h3_diagnostic(1) == "invalid_wgs84_coordinate");
     print("E2E OK");
 }
