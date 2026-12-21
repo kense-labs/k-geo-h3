@@ -14,13 +14,13 @@ struct H3Cell {
     s:     i64  = 0,
 }
 
-fn h3_diagnostic(rc: i64) -> const u8[:] {
+inline fn h3_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_wgs84_coordinate"; }
     return "resolution_out_of_range";
 }
 
-fn hex_index(lat_e4: i64, lon_e4: i64, res: i64) -> H3Cell {
+inline fn hex_index(lat_e4: i64, lon_e4: i64, res: i64) -> H3Cell {
     if lat_e4 < -900000 || lat_e4 > 900000 || lon_e4 < -1800000 || lon_e4 > 1800000 {
         return H3Cell { ok: false, rc: 1, .. };
     }
